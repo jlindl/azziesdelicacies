@@ -205,7 +205,7 @@ function Hero() {
   const line = (t: string, cls = "") => (
     <span className={`block overflow-hidden pb-[0.06em] ${cls}`}>
       {t.split(" ").map((w, i) => (
-        <span key={i} className="hero-word inline-block pr-[0.22em]">{w}</span>
+        <span key={i}><span className="hero-word inline-block">{w}</span>{" "}</span>
       ))}
     </span>
   );
@@ -297,7 +297,7 @@ function Rise({ children, className = "" }: { children: string; className?: stri
     <span className={`rise block ${className}`}>
       {children.split("\n").map((l, i) => (
         <span key={i} className="block overflow-hidden pb-[0.08em]">
-          {l.split(" ").map((w, j) => <span key={j} className="rise-w inline-block pr-[0.22em]">{w}</span>)}
+          {l.split(" ").map((w, j) => <span key={j}><span className="rise-w inline-block">{w}</span>{" "}</span>)}
         </span>
       ))}
     </span>
@@ -374,7 +374,7 @@ function Story() {
           <p className="script text-3xl text-orange">How it started</p>
           <p className="story-text display mt-6 text-[clamp(2rem,3.9vw,3.7rem)] leading-[1.02]">
             {text.split(" ").map((w, i) => (
-              <span key={i} className="story-w inline-block pr-[0.24em] opacity-20" style={{ color: /£|2025/.test(w) ? "#ff8a00" : undefined }}>{w}</span>
+              <span key={i}><span className="story-w inline-block opacity-20" style={{ color: /£|2025/.test(w) ? "#ff8a00" : undefined }}>{w}</span>{" "}</span>
             ))}
           </p>
           <div className="mt-10 flex flex-wrap gap-2">
