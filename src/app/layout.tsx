@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description:
     "Homemade halal chicken sandwiches, bagels and paninis in Milton Keynes. Order online or build your event catering tray.",
   robots: { index: false, follow: false },
-  icons: { icon: "img/logo-square.png" },
+  icons: { icon: "/img/logo-square.png" },
 };
 
 export const viewport: Viewport = { themeColor: "#FF8A00" };

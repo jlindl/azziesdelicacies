@@ -75,19 +75,6 @@ function Page() {
       });
       gsap.set(".menu-card", { opacity: 0 });
 
-      // Story: words light up as you scroll
-      const words = gsap.utils.toArray<HTMLElement>(".story-w");
-      mm.add("(min-width: 1024px)", () => {
-        const st = gsap.timeline({ scrollTrigger: { trigger: ".story", start: "top top", end: "+=180%", scrub: 0.6, pin: true } });
-        st.to(words, { opacity: 1, color: "#fff4e6", stagger: 0.05, ease: "none" }, 0)
-          .fromTo(".story-img-a", { yPercent: 22, rotate: -10 }, { yPercent: 2, rotate: -4, ease: "none" }, 0)
-          .fromTo(".story-img-b", { yPercent: 45, rotate: 8 }, { yPercent: -8, rotate: 3, ease: "none" }, 0)
-          .fromTo(".story-num", { textContent: 1 }, { textContent: 5, snap: { textContent: 1 }, ease: "none" }, 0);
-      });
-      mm.add("(max-width: 1023px)", () => {
-        gsap.to(words, { opacity: 1, color: "#fff4e6", stagger: 0.05, ease: "none", scrollTrigger: { trigger: ".story-text", start: "top 75%", end: "bottom 45%", scrub: 0.5 } });
-      });
-
       // Verdict: horizontal passage on desktop
       mm.add("(min-width: 1024px)", () => {
         const track = document.querySelector<HTMLElement>(".verdict-track");
@@ -176,7 +163,7 @@ function Nav() {
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
       <nav className={`mx-auto flex max-w-[1400px] items-center justify-between rounded-full pl-3 pr-2 transition-all duration-500 sm:pl-5 ${scrolled ? "bg-ink/90 py-2 shadow-xl backdrop-blur-md" : "bg-transparent py-3"}`}>
         <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Azzie's Delicacies home" className="shrink-0">
-          <img src={scrolled ? "img/logo-on-dark.png" : "img/logo-on-orange.png"} alt="Azzie's Delicacies" className={`w-auto transition-all duration-500 ${scrolled ? "h-11" : "h-14 sm:h-16"}`} />
+          <img src={scrolled ? "/img/logo-on-dark.png" : "/img/logo-on-orange.png"} alt="Azzie's Delicacies" className={`w-auto transition-all duration-500 ${scrolled ? "h-11" : "h-14 sm:h-16"}`} />
         </button>
         <div className={`hidden items-center gap-8 md:flex ${scrolled ? "text-cream" : "text-ink"}`}>
           {[["menu", "Menu"], ["story", "Story"], ["catering", "Catering"], ["questions", "Delivery"]].map(([id, l]) => (
@@ -185,6 +172,10 @@ function Nav() {
               <span className="absolute -bottom-1 left-0 h-[3px] w-full origin-left scale-x-0 rounded-full bg-current transition-transform duration-500 group-hover:scale-x-100" />
             </button>
           ))}
+          <a href="/gallery" className="display group relative text-[17px] font-semibold">
+            Gallery
+            <span className="absolute -bottom-1 left-0 h-[3px] w-full origin-left scale-x-0 rounded-full bg-current transition-transform duration-500 group-hover:scale-x-100" />
+          </a>
         </div>
         <div className="flex items-center gap-2">
           <a href={waLink(HELLO)} target="_blank" rel="noopener" aria-label="WhatsApp Azzie" className="btn btn-wa hidden px-4 py-2.5 sm:inline-flex">
@@ -224,7 +215,7 @@ function Hero() {
             {line("made in MK.", "text-white [text-shadow:0_6px_0_rgba(20,14,10,.9)]")}
           </h1>
           <div className="hero-fade relative mt-6 overflow-hidden rounded-[1.6rem] border-4 border-ink shadow-[0_20px_40px_-20px_rgba(20,14,10,.7)] lg:hidden">
-            <img src="img/panini.webp" alt="Chicken panini with slaw, pressed with grill marks" className="aspect-[16/9] w-full object-cover" fetchPriority="high" />
+            <img src="/img/panini.webp" alt="Chicken panini with slaw, pressed with grill marks" className="aspect-[16/9] w-full object-cover" fetchPriority="high" />
             <span className="display absolute bottom-3 right-3 rounded-full bg-orange px-3 py-1 text-lg text-ink">Da Regular Degula {money(6.45)}</span>
           </div>
           <p className="hero-fade mt-6 max-w-xl text-[clamp(1.05rem,1.4vw,1.25rem)] font-medium leading-relaxed text-ink/80">
@@ -251,7 +242,7 @@ function Hero() {
         <div className="hero-card relative mx-auto hidden w-full max-w-[520px] lg:block [perspective:1200px] lg:max-w-none">
           <div className="hero-card-inner relative rotate-[5deg] rounded-[2.2rem] bg-ink p-3 shadow-[0_50px_90px_-30px_rgba(20,14,10,.75)] [transform-style:preserve-3d]">
             <div className="relative overflow-hidden rounded-[1.7rem]">
-              <img src="img/panini.webp" alt="Chicken panini with slaw, pressed with grill marks" className="aspect-[5/4] w-full object-cover lg:aspect-[4/5]" fetchPriority="high" />
+              <img src="/img/panini.webp" alt="Chicken panini with slaw, pressed with grill marks" className="aspect-[5/4] w-full object-cover lg:aspect-[4/5]" fetchPriority="high" />
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-ink/85 via-ink/30 to-transparent p-5 pt-20 text-cream">
                 <div>
                   <p className="script text-xl text-orange">Da Regular Degula</p>
@@ -369,12 +360,12 @@ function Story() {
     "5 February 2025. A study room. A friend asks to buy the sandwich Azzie was eating for lunch, for £1. He started the business with £5, made a loss for weeks, and kept going. Now he caters church events, school events and youth days.";
   return (
     <section id="story" className="story grain relative overflow-hidden bg-ink text-cream">
-      <div className="mx-auto grid min-h-[100svh] max-w-[1400px] items-center gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[1.1fr_.9fr] lg:py-0">
+      <div className="mx-auto grid max-w-[1400px] items-center gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[1.1fr_.9fr] lg:py-32">
         <div className="relative z-10">
           <p className="script text-3xl text-orange">How it started</p>
-          <p className="story-text display mt-6 text-[clamp(2rem,3.9vw,3.7rem)] leading-[1.02]">
+          <p className="story-text fade-up display mt-6 text-[clamp(2rem,3.9vw,3.7rem)] leading-[1.02]">
             {text.split(" ").map((w, i) => (
-              <span key={i}><span className="story-w inline-block opacity-20" style={{ color: /£|2025/.test(w) ? "#ff8a00" : undefined }}>{w}</span>{" "}</span>
+              <span key={i} style={{ color: /£|2025/.test(w) ? "#ff8a00" : undefined }}>{w} </span>
             ))}
           </p>
           <div className="mt-10 flex flex-wrap gap-2">
@@ -384,18 +375,18 @@ function Story() {
           </div>
           <p className="mt-6 text-sm text-cream/50">In his words: “I genuinely love what I do.”</p>
         </div>
-        <div className="relative h-[460px] sm:h-[560px] lg:mt-16 lg:h-[72vh]">
-          <figure className="story-img-a absolute left-0 top-0 w-[72%] overflow-hidden rounded-[2rem] border-[6px] border-cream shadow-2xl">
-            <img src="img/kitchen.webp" alt="Azzie frying dough in a kitchen" loading="lazy" className="aspect-[4/3] w-full object-cover" />
+        <div className="relative h-[460px] sm:h-[560px] lg:h-[620px]">
+          <figure className="fade-up absolute left-0 top-0 w-[72%] -rotate-3 overflow-hidden rounded-[2rem] border-[6px] border-cream shadow-2xl">
+            <img src="/img/kitchen.webp" alt="Azzie frying dough in a kitchen" loading="lazy" className="aspect-[4/3] w-full object-cover" />
             <figcaption className="absolute bottom-3 left-3 rounded-full bg-cream px-3 py-1 text-xs font-extrabold uppercase tracking-[.14em] text-ink">In the kitchen</figcaption>
           </figure>
-          <figure className="story-img-b absolute bottom-0 right-0 w-[60%] overflow-hidden rounded-[2rem] border-[6px] border-orange shadow-2xl">
-            <img src="img/event-serving.webp" alt="Boxed sandwiches being handed out at an event" loading="lazy" className="aspect-[3/4] w-full object-cover" />
+          <figure className="fade-up absolute bottom-0 right-0 w-[60%] rotate-2 overflow-hidden rounded-[2rem] border-[6px] border-orange shadow-2xl">
+            <img src="/img/event-serving.webp" alt="Boxed sandwiches being handed out at an event" loading="lazy" className="aspect-[3/4] w-full object-cover" />
             <figcaption className="absolute bottom-3 left-3 rounded-full bg-orange px-3 py-1 text-xs font-extrabold uppercase tracking-[.14em] text-ink">At the event</figcaption>
           </figure>
           <div className="absolute -right-2 top-6 hidden rotate-6 rounded-[1.4rem] bg-orange px-5 py-3 text-ink shadow-xl lg:block">
             <p className="text-xs font-extrabold uppercase tracking-[.16em]">Started with</p>
-            <p className="display text-6xl leading-none">£<span className="story-num">5</span></p>
+            <p className="display text-6xl leading-none">£5</p>
           </div>
         </div>
       </div>
@@ -434,6 +425,7 @@ function Verdict() {
               <p className="display text-5xl leading-[.9]">Your turn.</p>
               <p className="mt-3 text-ink/75">See if you pull the same face.</p>
               <button onClick={() => scrollToId("menu")} className="btn btn-ink mt-6 self-start px-6 py-3.5">Order now <Arrow className="h-4 w-4" /></button>
+              <a href="/gallery" className="display mt-4 self-start text-lg font-semibold underline decoration-2 underline-offset-4">See the food gallery</a>
             </div>
           </div>
         </div>
@@ -447,7 +439,7 @@ function Catering() {
   return (
     <section id="catering" className="relative bg-paper">
       <div className="relative overflow-hidden">
-        <img src="img/wings-tray.webp" alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
+        <img src="/img/wings-tray.webp" alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/85 via-ink/55 to-paper" />
         <div className="relative mx-auto max-w-[1400px] px-5 pb-16 pt-28 text-cream sm:px-8 lg:pt-40">
           <p className="script fade-up text-3xl text-orange">Catering</p>
@@ -479,7 +471,7 @@ function Questions() {
           <p className="script fade-up text-3xl text-orange-deep">Good to know</p>
           <h2 className="display text-[clamp(2.6rem,5.5vw,5rem)]"><Rise>{"Before you\norder"}</Rise></h2>
           <div className="fade-up mt-8 overflow-hidden rounded-[2rem] bg-ink p-2">
-            <img src="img/glazed-wings.webp" alt="Sticky glazed chicken" loading="lazy" className="aspect-[16/10] w-full rounded-[1.6rem] object-cover" />
+            <img src="/img/glazed-wings.webp" alt="Sticky glazed chicken" loading="lazy" className="aspect-[16/10] w-full rounded-[1.6rem] object-cover" />
           </div>
         </div>
         <ul className="space-y-3 self-center">
@@ -507,7 +499,7 @@ function Final() {
       <Sparkle className="twinkle absolute left-[10%] top-[18%] h-10 w-10 text-white" />
       <Sparkle className="twinkle absolute bottom-[20%] right-[12%] h-8 w-8 text-white [animation-delay:1s]" />
       <div className="mx-auto flex min-h-[90svh] max-w-[1400px] flex-col items-center justify-center px-5 py-28 text-center sm:px-8">
-        <img src="img/logo-on-orange.png" alt="" aria-hidden className="final-logo mb-8 w-32 sm:w-40" />
+        <img src="/img/logo-on-orange.png" alt="" aria-hidden className="final-logo mb-8 w-32 sm:w-40" />
         <h2 className="display text-[clamp(4.2rem,15vw,15rem)] leading-[.82]">
           <span className="final-word inline-block">Hungry</span>{" "}
           <span className="final-word inline-block text-white [text-shadow:0_8px_0_rgba(20,14,10,.9)]">yet?</span>
@@ -526,9 +518,10 @@ function Footer() {
   return (
     <footer className="bg-ink pb-28 text-cream lg:pb-0">
       <div className="mx-auto flex max-w-[1400px] flex-col gap-10 px-5 py-14 sm:px-8 md:flex-row md:items-center md:justify-between">
-        <img src="img/logo-on-dark.png" alt="Azzie's Delicacies" className="w-44" />
+        <img src="/img/logo-on-dark.png" alt="Azzie's Delicacies" className="w-44" />
         <div className="space-y-2 text-cream/80">
           <p className="display text-2xl text-cream">Milton Keynes and nearby</p>
+          <a href="/gallery" className="block hover:text-orange">Food gallery</a>
           <a href={waLink(HELLO)} target="_blank" rel="noopener" className="flex items-center gap-2 hover:text-orange"><WhatsApp className="h-5 w-5" /> {WA_DISPLAY}</a>
         </div>
         <div className="flex gap-3">

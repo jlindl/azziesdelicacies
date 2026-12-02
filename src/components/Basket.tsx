@@ -157,7 +157,7 @@ export default function Basket() {
         {stage === "done" && (
           <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
             <div className="relative">
-              <img src="img/logo-on-orange.png" alt="Azzie's Delicacies" className="drop-in w-56 rounded-[2rem] bg-orange p-5" />
+              <img src="/img/logo-on-orange.png" alt="Azzie's Delicacies" className="drop-in w-56 rounded-[2rem] bg-orange p-5" />
               <Sparkle className="twinkle absolute -right-4 -top-4 h-8 w-8 text-orange" />
             </div>
             <p className="display mt-8 text-4xl">Order {ref} is in.</p>
