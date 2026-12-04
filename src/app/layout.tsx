@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import FeedbackGate from "@/components/FeedbackGate";
 
 export const metadata: Metadata = {
   title: "Azzie's Delicacies | Halal chicken sandwiches and catering in Milton Keynes",
@@ -21,7 +22,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Kaushan+Script&family=Manrope:wght@400..800&display=swap" />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <FeedbackGate />
+      </body>
     </html>
   );
 }
