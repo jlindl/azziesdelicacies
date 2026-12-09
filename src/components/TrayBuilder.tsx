@@ -1,11 +1,20 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CATERING, EVENT_TYPES, waLink } from "@/lib/data";
 import { Minus, Plus, Sparkle, WhatsApp } from "./icons";
+
+const MIN_GUESTS = 10;
+const SLIDER_MAX = 300;
+const MAX_GUESTS = 5000;
+const clampGuests = (n: number) => Math.min(MAX_GUESTS, Math.max(MIN_GUESTS, Math.round(n)));
+// +/- moves in 5s up to the slider's end, then in 25s for bigger events
+const step = (g: number) => (g >= SLIDER_MAX ? 25 : 5);
 
 export default function TrayBuilder() {
   const [qty, setQty] = useState<Record<string, number>>({});
   const [guests, setGuests] = useState(40);
+  const [guestsText, setGuestsText] = useState("40");
+  useEffect(() => setGuestsText(String(guests)), [guests]);
   const [type, setType] = useState(EVENT_TYPES[1]);
   const [date, setDate] = useState("");
   const [budget, setBudget] = useState("");
@@ -54,21 +63,34 @@ export default function TrayBuilder() {
         </div>
 
         <div>
-          <div className="mb-3 flex items-end justify-between">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm font-bold uppercase tracking-[.18em] text-ink/50">2. How many people?</p>
-            <p className="display text-4xl tabular-nums">{guests}{guests >= 300 ? "+" : ""}</p>
+            <div className="flex items-center gap-1.5">
+              <button onClick={() => setGuests((g) => Math.max(MIN_GUESTS, g - step(g - 1)))} disabled={guests <= MIN_GUESTS} className="grid h-9 w-9 place-items-center rounded-full bg-white transition disabled:opacity-30" aria-label="Fewer guests"><Minus className="h-3.5 w-3.5" /></button>
+              <input
+                inputMode="numeric"
+                value={guestsText}
+                onChange={(e) => setGuestsText(e.target.value.replace(/[^0-9]/g, "").slice(0, 4))}
+                onBlur={() => { const n = clampGuests(+guestsText || MIN_GUESTS); setGuests(n); setGuestsText(String(n)); }}
+                onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }}
+                aria-label="Number of guests"
+                className="display w-[4.5ch] rounded-xl bg-transparent text-center text-4xl tabular-nums outline-none focus:bg-white"
+              />
+              <button onClick={() => setGuests((g) => clampGuests(g + step(g)))} disabled={guests >= MAX_GUESTS} className="grid h-9 w-9 place-items-center rounded-full bg-ink text-cream transition hover:scale-110 active:scale-95 disabled:opacity-30" aria-label="More guests"><Plus className="h-3.5 w-3.5" /></button>
+            </div>
           </div>
           <input
             type="range"
             min={10}
             max={300}
             step={5}
-            value={guests}
+            value={Math.min(guests, SLIDER_MAX)}
             onChange={(e) => setGuests(+e.target.value)}
-            aria-label="Number of guests"
+            aria-label="Number of guests slider"
             className="h-3 w-full cursor-pointer appearance-none rounded-full bg-ink/10 accent-[#ff8a00] [&::-webkit-slider-thumb]:h-8 [&::-webkit-slider-thumb]:w-8 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-4 [&::-webkit-slider-thumb]:border-ink [&::-webkit-slider-thumb]:bg-orange"
-            style={{ background: `linear-gradient(90deg, #ff8a00 ${((guests - 10) / 290) * 100}%, rgba(20,14,10,.1) 0)` }}
+            style={{ background: `linear-gradient(90deg, #ff8a00 ${((Math.min(guests, SLIDER_MAX) - 10) / (SLIDER_MAX - 10)) * 100}%, rgba(20,14,10,.1) 0)` }}
           />
+          <p className="mt-2 text-sm text-ink/50">{guests >= SLIDER_MAX ? "Big one. Keep tapping + or type the number in." : `Over ${SLIDER_MAX}? Tap + or type the number in.`}</p>
         </div>
 
         <div>
@@ -92,7 +114,7 @@ export default function TrayBuilder() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="display truncate text-[17px] leading-tight">{c.name}</p>
-                  <p className="text-xs text-ink/50">{c.note ?? `How many ${c.unit}?`}</p>
+                  {c.note && <p className="text-xs text-ink/50">{c.note}</p>}
                 </div>
                 <div className="flex items-center gap-1.5">
                   <button onClick={() => change(c.id, c.unit === "trays" ? -1 : -5)} disabled={!qty[c.id]} className="grid h-9 w-9 place-items-center rounded-full bg-cream transition disabled:opacity-30" aria-label={`Fewer ${c.name}`}><Minus className="h-3.5 w-3.5" /></button>

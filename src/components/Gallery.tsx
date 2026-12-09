@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { GALLERY, SOCIALS, WA_DISPLAY, waLink } from "@/lib/data";
 import { Arrow, Close, Insta, Sparkle, TikTok, WhatsApp } from "./icons";
+import Reviews from "./Reviews";
 
 const CATS = ["All", "Food", "Kitchen", "Events"] as const;
 const HELLO = "Hi Azzie, I've just been looking at your food gallery and wanted to ask about an order.";
@@ -102,6 +103,8 @@ export default function Gallery() {
         </div>
       </main>
 
+      <Reviews tone="cream" />
+
       <footer className="bg-ink pb-28 text-cream lg:pb-0">
         <div className="mx-auto flex max-w-[1400px] flex-col gap-6 px-5 py-12 sm:px-8 md:flex-row md:items-center md:justify-between">
           <img src="/img/logo-on-dark.png" alt="Azzie's Delicacies" className="w-40" />
@@ -112,7 +115,7 @@ export default function Gallery() {
 
       {/* Mobile bar */}
       <div className="fixed inset-x-3 bottom-3 z-40 flex gap-2 rounded-full bg-ink/95 p-2 shadow-2xl backdrop-blur-md lg:hidden">
-        <a href={waLink(HELLO)} target="_blank" rel="noopener" aria-label="WhatsApp Azzie" className="btn btn-wa grid h-14 w-14 shrink-0 place-items-center p-0 !shadow-none"><WhatsApp className="h-7 w-7" /></a>
+        <a href={waLink(HELLO)} target="_blank" rel="noopener" aria-label="WhatsApp Azzie" className="btn btn-wa h-14 w-14 shrink-0 justify-center p-0 !shadow-none"><WhatsApp className="h-7 w-7" /></a>
         <a href="/#menu" className="btn btn-orange flex-1 justify-center text-lg !shadow-none">Order now <Arrow className="h-5 w-5" /></a>
       </div>
 

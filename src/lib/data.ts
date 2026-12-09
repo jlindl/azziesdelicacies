@@ -1,5 +1,5 @@
-export const WA_NUMBER = "447951669648";
-export const WA_DISPLAY = "07951 669648";
+export const WA_NUMBER = "447731565150";
+export const WA_DISPLAY = "07731 565150";
 export const waLink = (text: string) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
 
 export const SOCIALS = {
@@ -77,8 +77,6 @@ export const CATERING: CateringItem[] = [
   { id: "jerk", name: "Jerk BBQ wings", unit: "trays", img: "/img/jerk-wings.webp" },
   { id: "wings", name: "Fried chicken wings", unit: "trays", img: "/img/wings-tray.webp" },
   { id: "glazed", name: "Glazed chicken", unit: "trays", img: "/img/glazed-wings.webp" },
-  { id: "pasta", name: "Pasta with chicken", unit: "trays", img: "/img/pasta-chicken.webp" },
-  { id: "rice", name: "Rice dishes", unit: "trays", note: "Ask Azzie what's on" },
 ];
 
 export const EVENT_TYPES = ["Birthday", "Church event", "School event", "Work do", "Party", "Something else"];

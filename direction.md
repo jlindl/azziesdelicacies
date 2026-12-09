@@ -19,7 +19,7 @@
 ## Conversion path
 - Persistent nav button "Order" plus a sticky mobile bar (Order / Basket / WhatsApp).
 - Basket drawer, then a demo card checkout (clearly labelled demo), then a confirmation.
-- Catering sends a prefilled WhatsApp to +44 7951 669648.
+- Catering sends a prefilled WhatsApp to +44 7731 565150.
 
 ## Not on the site (unverified)
 - Catering prices, delivery fee and radius, hygiene rating, email.

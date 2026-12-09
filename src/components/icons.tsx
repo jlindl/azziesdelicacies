@@ -43,3 +43,19 @@ export const TikTok = ({ className }: P) => (
 export const Facebook = ({ className }: P) => (
   <svg viewBox="0 0 24 24" className={className} aria-hidden fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3Z" /></svg>
 );
+
+// A panini side-on, used as the rating mark (5 sandwiches instead of 5 stars).
+// Filled = full colour. Empty = outline in the current text colour.
+export const Sandwich = ({ className, on = true }: P & { on?: boolean }) => {
+  const ink = on ? "#140e0a" : "currentColor";
+  const bread = on ? "#f2b45c" : "none";
+  return (
+    <svg viewBox="0 0 32 26" className={className} aria-hidden fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 11.2C3 5.6 8.2 3 16 3s13 2.6 13 8.2Z" fill={bread} stroke={ink} strokeWidth="2" />
+      {on && <path d="M10 5.6v3.6M14 5v4.2M18 5v4.2M22 5.6v3.6" stroke="#8a4510" strokeWidth="1.6" />}
+      <path d="M3.2 13.6c1.6-1.5 3.1 1.5 4.7 0s3.1 1.5 4.7 0 3.1 1.5 4.7 0 3.1 1.5 4.7 0 3.1 1.5 4.7 0 2 1 2.5.5" stroke={on ? "#3fa34d" : ink} strokeWidth="2" />
+      <rect x="3.5" y="15.6" width="25" height="3.4" rx="1.4" fill={on ? "#b4582a" : "none"} stroke={on ? "none" : ink} strokeWidth="1.6" />
+      <path d="M3 20.6h26v.9a2.6 2.6 0 0 1-2.6 2.6H5.6A2.6 2.6 0 0 1 3 21.5Z" fill={bread} stroke={ink} strokeWidth="2" />
+    </svg>
+  );
+};

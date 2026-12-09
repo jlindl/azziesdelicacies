@@ -6,6 +6,7 @@ import Lenis from "lenis";
 import { BasketProvider, useBasket } from "./store";
 import Basket from "./Basket";
 import TrayBuilder from "./TrayBuilder";
+import Reviews from "./Reviews";
 import { EVENTS_CATERED, MENU, REACTIONS, SOCIALS, WA_DISPLAY, money, waLink } from "@/lib/data";
 import { Arrow, Bag, Facebook, Insta, Plus, Sparkle, TikTok, WhatsApp } from "./icons";
 
@@ -136,6 +137,7 @@ function Page() {
         <Menu />
         <Story />
         <Verdict />
+        <Reviews tone="paper" />
         <Catering />
         <Questions />
         <Final />
@@ -300,22 +302,23 @@ function Menu() {
   const { add, basket } = useBasket();
   return (
     <section id="menu" className="relative mx-auto max-w-[1400px] px-5 py-24 sm:px-8 lg:py-36">
-      <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-6 sm:mb-14">
         <div>
           <p className="script fade-up text-3xl text-orange-deep">The menu</p>
           <h2 className="display text-[clamp(2.8rem,7vw,6.5rem)]"><Rise>{"Tap what you want.\nThat's the order."}</Rise></h2>
         </div>
         <p className="fade-up max-w-sm text-lg text-ink/70">Made fresh by Azzie. Pay by card, then it's delivered locally or ready to collect.</p>
+        <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-[.14em] text-ink/50 sm:hidden">Swipe for more <Arrow className="h-4 w-4" /></p>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+      <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 scroll-px-5 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-6">
         {MENU.map((m, i) => {
           const big = i < 2;
           const q = basket[m.id] ?? 0;
           return (
-            <article key={m.id} className={`menu-card card-lift group relative flex flex-col overflow-hidden rounded-[2rem] ${m.img ? "bg-white" : "bg-orange"} ${big ? "lg:col-span-3" : "lg:col-span-2"}`}>
+            <article key={m.id} className={`menu-card card-lift group relative flex w-[80vw] max-w-[340px] shrink-0 snap-start flex-col overflow-hidden rounded-[2rem] sm:w-auto sm:max-w-none ${m.img ? "bg-white" : "bg-orange"} ${big ? "lg:col-span-3" : "lg:col-span-2"}`}>
               {m.img ? (
-                <div className={`relative overflow-hidden ${big ? "aspect-[16/11]" : "aspect-[4/3]"}`}>
+                <div className={`relative overflow-hidden aspect-[4/3] ${big ? "sm:aspect-[16/11]" : ""}`}>
                   <img src={m.img} alt={m.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1.4s] [transition-timing-function:var(--ease-expo)] group-hover:scale-[1.07]" style={{ objectPosition: m.imgPos }} />
                   <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-extrabold uppercase tracking-[.14em]">{m.tag}</span>
                 </div>
@@ -340,10 +343,10 @@ function Menu() {
             </article>
           );
         })}
-        <article className="menu-card relative flex flex-col justify-between overflow-hidden rounded-[2rem] bg-ink p-7 text-cream lg:col-span-2">
+        <article className="menu-card relative flex w-[80vw] max-w-[340px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[2rem] bg-ink p-7 text-cream sm:w-auto sm:max-w-none lg:col-span-2">
           <div>
             <p className="script text-2xl text-orange">Feeding a crowd?</p>
-            <p className="display mt-2 text-4xl leading-[.95]">Wings, pasta and rice trays for events.</p>
+            <p className="display mt-2 text-4xl leading-[.95]">Wings and chicken trays for events.</p>
           </div>
           <button onClick={() => scrollToId("catering")} className="btn btn-orange mt-8 self-start px-6 py-3.5 text-base">
             Build your tray <Arrow className="h-4 w-4" />
@@ -545,7 +548,7 @@ function MobileBar() {
   const { count, total, setOpen } = useBasket();
   return (
     <div className="fixed inset-x-3 bottom-3 z-40 flex gap-2 rounded-full bg-ink/95 p-2 shadow-2xl backdrop-blur-md lg:hidden" style={{ paddingBottom: "max(.5rem, env(safe-area-inset-bottom))" }}>
-      <a href={waLink(HELLO)} target="_blank" rel="noopener" aria-label="WhatsApp Azzie" className="btn btn-wa grid h-14 w-14 shrink-0 place-items-center p-0 !shadow-none">
+      <a href={waLink(HELLO)} target="_blank" rel="noopener" aria-label="WhatsApp Azzie" className="btn btn-wa h-14 w-14 shrink-0 justify-center p-0 !shadow-none">
         <WhatsApp className="h-7 w-7" />
       </a>
       {count > 0 ? (
