@@ -1,9 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { SOCIALS, WA_DISPLAY, waLink } from "@/lib/data";
 import { Arrow, Close, Insta, TikTok, WhatsApp } from "./icons";
 
 // Phone-only menu (hidden from md up, where the full nav shows).
+// Rendered into <body> so the blurred nav bar (backdrop-filter) can't trap the fixed overlay inside it.
 // Each link either scrolls to a section on this page (id) or goes to another page (href).
 export type MenuLink = { label: string; id?: string; href?: string };
 
@@ -37,7 +39,7 @@ export default function MobileMenu({ links, hello, onGo, tone = "dark" }: { link
         <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
       </button>
 
-      {open && (
+      {open && createPortal(
         <div className="fixed inset-0 z-[80] flex flex-col bg-orange md:hidden" role="dialog" aria-modal="true" aria-label="Menu" data-lenis-prevent>
           <div className="flex items-center justify-between px-5 pt-5">
             <img src="/img/logo-on-orange.png" alt="Azzie's Delicacies" className="h-14 w-auto" />
@@ -73,7 +75,8 @@ export default function MobileMenu({ links, hello, onGo, tone = "dark" }: { link
               <a href={SOCIALS.tiktok} target="_blank" rel="noopener" aria-label="TikTok" className="grid h-12 w-12 place-items-center rounded-full bg-ink text-cream"><TikTok className="h-5 w-5" /></a>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );
