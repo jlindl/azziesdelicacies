@@ -46,8 +46,6 @@ export const MENU: MenuItem[] = [
     tag: "Morning classic",
     desc: "A toasted bagel packed with whatever chicken you're feeling. Your morning, fixed properly.",
     price: 5.85,
-    img: "/img/bagel.webp",
-    imgPos: "50% 50%",
   },
   {
     id: "tafini",
@@ -64,8 +62,6 @@ export const MENU: MenuItem[] = [
     tag: "Loaded wrap",
     desc: "Finely diced chicken tossed with crunchy cabbage and carrot, crowned with turkey sausage, rolled in soft warm pita.",
     price: 9.95,
-    img: "/img/shawarma.webp",
-    imgPos: "50% 50%",
   },
 ];
 
@@ -75,9 +71,9 @@ export type CateringItem = { id: string; name: string; unit: string; img?: strin
 export const CATERING: CateringItem[] = [
   { id: "degula", name: "Da Regular Degula", unit: "sandwiches", img: "/img/panini.webp" },
   { id: "fried", name: "Fried & Tried", unit: "sandwiches", img: "/img/crispy-panini.webp" },
-  { id: "bagel", name: "Chicken Bagels", unit: "bagels", img: "/img/bagel.webp" },
+  { id: "bagel", name: "Chicken Bagels", unit: "bagels" },
   { id: "tafini", name: "Tafini Panini", unit: "sandwiches", img: "/img/jerk-panini.webp" },
-  { id: "shawarma", name: "Chicken Shawarma", unit: "wraps", img: "/img/shawarma.webp" },
+  { id: "shawarma", name: "Chicken Shawarma", unit: "wraps" },
   { id: "jerk", name: "Jerk BBQ wings", unit: "trays", img: "/img/jerk-wings.webp" },
   { id: "wings", name: "Fried chicken wings", unit: "trays", img: "/img/wings-tray.webp" },
 ];

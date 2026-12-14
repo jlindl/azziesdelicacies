@@ -342,6 +342,7 @@ function Menu() {
                   <Sparkle className="twinkle absolute bottom-8 left-7 h-4 w-4 text-white [animation-delay:1s]" />
                   <span className="absolute left-4 top-4 rounded-full bg-ink px-3 py-1 text-xs font-extrabold uppercase tracking-[.14em] text-cream">{m.tag}</span>
                   <p className="display text-[clamp(2.6rem,4.4vw,4rem)] leading-[.85] text-ink transition-transform duration-700 [transition-timing-function:var(--ease-out-back)] group-hover:-rotate-3 group-hover:scale-105">{m.name}</p>
+                  <p className="absolute inset-x-0 bottom-5 text-sm font-extrabold uppercase tracking-[.16em] text-ink/70">Image coming soon</p>
                 </div>
               )}
               <div className={`flex flex-1 flex-col p-6 ${m.img ? "" : "bg-white"}`}>
