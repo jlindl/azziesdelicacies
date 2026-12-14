@@ -101,7 +101,8 @@ export const EVENTS_CATERED = [
 
 export const money = (n: number) => `£${n.toFixed(2)}`;
 
-export type GalleryItem = { src: string; alt: string; cat: "Food" | "Kitchen" | "Events"; caption?: string };
+export type GalleryItem = { src: string; alt: string; cat: "Food" | "Kitchen" | "Events"; caption?: string; reel?: boolean };
+// reel: the photo is a still from one of his reels, so tapping it opens his Instagram to watch it
 
 // All from @azziesdelicacies on Instagram. Captions in quotes are his own.
 export const GALLERY: GalleryItem[] = [
@@ -114,20 +115,20 @@ export const GALLERY: GalleryItem[] = [
   { src: "/img/jerk-wings.webp", alt: "Tray of jerk BBQ wings", cat: "Food", caption: "Jerk chicken BBQ wings" },
   { src: "/img/crispy-panini.webp", alt: "Crispy fried chicken in a toasted panini", cat: "Food" },
   { src: "/img/wings-tray.webp", alt: "Fried chicken wings with sauce and spring onion", cat: "Food" },
-  { src: "/img/react-marry.webp", alt: "Customer reacting to a sandwich", cat: "Events", caption: "We can marry you" },
+  { src: "/img/react-marry.webp", alt: "Customer reacting to a sandwich", cat: "Events", caption: "We can marry you", reel: true },
   { src: "/img/wrap-build.webp", alt: "Chicken wrap being built on a chopping board", cat: "Kitchen" },
   { src: "/img/glazed-wings.webp", alt: "Sticky glazed chicken", cat: "Food" },
   { src: "/img/jerk-panini.webp", alt: "Jerk chicken panini with grill marks", cat: "Food" },
   { src: "/img/crispy-panini-close.webp", alt: "Close up of a crispy chicken panini", cat: "Food" },
   { src: "/img/event-serving.webp", alt: "Boxed sandwiches handed out at an event", cat: "Events" },
   { src: "/img/veg-prep.webp", alt: "Shredding lettuce", cat: "Kitchen", caption: "Preparing the vegetables" },
-  { src: "/img/react-father.webp", alt: "Customer holding a chicken bagel", cat: "Events", caption: "It's even in a bagel" },
+  { src: "/img/react-father.webp", alt: "Customer holding a chicken bagel", cat: "Events", caption: "It's even in a bagel", reel: true },
   { src: "/img/dough.webp", alt: "Azzie rolling out dough", cat: "Kitchen" },
-  { src: "/img/react-fire.webp", alt: "Customer at a church event", cat: "Events", caption: "The company's fire" },
+  { src: "/img/react-fire.webp", alt: "Customer at a church event", cat: "Events", caption: "The company's fire", reel: true },
   { src: "/img/kitchen-prep.webp", alt: "Azzie prepping in his kitchen", cat: "Kitchen" },
-  { src: "/img/react-hoodie.webp", alt: "Customer eating a wrap outside", cat: "Events", caption: "Get yourself an Azzies" },
+  { src: "/img/react-hoodie.webp", alt: "Customer eating a wrap outside", cat: "Events", caption: "Get yourself an Azzies", reel: true },
   { src: "/img/kitchen.webp", alt: "Azzie frying dough in a kitchen", cat: "Kitchen" },
   { src: "/img/sofa-taste.webp", alt: "Two customers trying Azzie's food", cat: "Events" },
   { src: "/img/stove.webp", alt: "Gas hob in Azzie's kitchen", cat: "Kitchen", caption: "Behind the scenes" },
-  { src: "/img/react-yam.webp", alt: "Customer about to take a bite", cat: "Events", caption: "Do I yam it in front of millions?" },
+  { src: "/img/react-yam.webp", alt: "Customer about to take a bite", cat: "Events", caption: "Do I yam it in front of millions?", reel: true },
 ];

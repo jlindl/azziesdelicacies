@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { GALLERY, SOCIALS, WA_DISPLAY, waLink } from "@/lib/data";
-import { Arrow, Close, Insta, Sparkle, TikTok, WhatsApp } from "./icons";
+import { Arrow, Close, Insta, Play, Sparkle, TikTok, WhatsApp } from "./icons";
 import Reviews from "./Reviews";
 
 const CATS = ["All", "Food", "Kitchen", "Events"] as const;
@@ -73,20 +73,28 @@ export default function Gallery() {
       {/* Grid */}
       <main className="mx-auto max-w-[1400px] px-5 py-12 sm:px-8 lg:py-20">
         <div key={cat} className="columns-2 gap-3 sm:gap-4 md:columns-3 lg:columns-4">
-          {items.map((g, i) => (
-            <button
+          {items.map((g, i) => {
+            const Tile = g.reel ? "a" : "button";
+            return (
+            <Tile
               key={g.src}
-              onClick={() => setOpen(i)}
+              {...(g.reel ? { href: SOCIALS.instagram, target: "_blank", rel: "noopener" } : { onClick: () => setOpen(i) })}
               className="drop-in group relative mb-3 block w-full overflow-hidden rounded-[1.4rem] bg-ink text-left sm:mb-4"
               style={{ animationDelay: `${Math.min(i, 12) * 40}ms` }}
-              aria-label={`Open photo: ${g.alt}`}
+              aria-label={g.reel ? `Watch the reel on Instagram: ${g.alt}` : `Open photo: ${g.alt}`}
             >
               <img src={g.src} alt={g.alt} loading={i < 6 ? "eager" : "lazy"} className="w-full transition-transform duration-[1.1s] [transition-timing-function:var(--ease-expo)] group-hover:scale-[1.06]" />
               <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
               <span className="absolute left-3 top-3 rounded-full bg-paper/95 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-[.12em] text-ink">{g.cat === "Events" ? "Events" : g.cat}</span>
+              {g.reel && (
+                <span className="pointer-events-none absolute inset-0 grid place-items-center">
+                  <span className="grid h-14 w-14 place-items-center rounded-full bg-orange text-ink shadow-xl transition-transform duration-500 group-hover:scale-110"><Play className="ml-0.5 h-6 w-6" /></span>
+                </span>
+              )}
               {g.caption && <span className="script absolute inset-x-3 bottom-3 translate-y-2 text-xl leading-tight text-orange opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100">“{g.caption}”</span>}
-            </button>
-          ))}
+            </Tile>
+            );
+          })}
         </div>
 
         {/* CTA */}
@@ -135,6 +143,7 @@ export default function Gallery() {
             <figcaption className="mt-4 text-center text-cream">
               {cur.caption ? <span className="script block text-2xl text-orange">“{cur.caption}”</span> : <span className="block text-cream/80">{cur.alt}</span>}
               <span className="mt-1 block text-xs font-bold uppercase tracking-[.14em] text-cream/40">{(open ?? 0) + 1} / {items.length}</span>
+              {cur.reel && <a href={SOCIALS.instagram} target="_blank" rel="noopener" className="btn btn-orange mt-4 px-5 py-2.5"><Play className="h-4 w-4" /> Watch the reel</a>}
             </figcaption>
           </figure>
         </div>
