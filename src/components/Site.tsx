@@ -54,12 +54,12 @@ function Page() {
       const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
       tl.from(".hero-word", { yPercent: 115, rotate: 6, duration: 1.3, stagger: 0.07 })
         .from(".hero-script", { opacity: 0, y: 20, rotate: -8, duration: 1 }, 0.25)
-        .from(".hero-card", { y: 140, rotate: 18, scale: 0.8, opacity: 0, duration: 1.6, ease: "back.out(1.3)" }, 0.15)
+        .from(".hero-card", { y: 140, rotate: 6, scale: 0.8, opacity: 0, duration: 1.6, ease: "back.out(1.3)" }, 0.15)
         .from(".hero-fade", { opacity: 0, y: 24, duration: 1, stagger: 0.08 }, 0.6)
         .from(".hero-spark", { scale: 0, rotate: -90, duration: 1, stagger: 0.1, ease: "back.out(2)" }, 0.8);
 
       // Hero scroll: card drifts and turns, headline lifts
-      gsap.to(".hero-card", { yPercent: 18, rotate: -9, scale: 0.92, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+      gsap.to(".hero-card", { yPercent: 18, rotate: -2, scale: 0.92, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
       gsap.to(".hero-copy", { yPercent: -18, opacity: 0.2, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 
       // Section headings
@@ -113,7 +113,7 @@ function Page() {
       if (card && hero) {
         const rx = gsap.quickTo(card, "rotateY", { duration: 0.9, ease: "power3.out" });
         const ry = gsap.quickTo(card, "rotateX", { duration: 0.9, ease: "power3.out" });
-        const m = (e: PointerEvent) => { rx((e.clientX / innerWidth - 0.5) * 14); ry(-(e.clientY / innerHeight - 0.5) * 10); };
+        const m = (e: PointerEvent) => { rx((e.clientX / innerWidth - 0.5) * 6); ry(-(e.clientY / innerHeight - 0.5) * 4); };
         hero.addEventListener("pointermove", m);
         off.push(() => hero.removeEventListener("pointermove", m));
       }
@@ -256,7 +256,7 @@ function Hero() {
         </div>
 
         <div className="hero-card relative mx-auto hidden w-full max-w-[520px] lg:block [perspective:1200px] lg:max-w-none">
-          <div className="hero-card-inner relative rotate-[5deg] rounded-[2.2rem] bg-ink p-3 shadow-[0_50px_90px_-30px_rgba(20,14,10,.75)] [transform-style:preserve-3d]">
+          <div className="hero-card-inner relative rotate-[1.5deg] rounded-[2.2rem] bg-ink p-3 shadow-[0_50px_90px_-30px_rgba(20,14,10,.75)] [transform-style:preserve-3d]">
             <div className="relative overflow-hidden rounded-[1.7rem]">
               <img src="/img/azzie-hero.webp" alt="Azzie holding up two wrapped Azzie's Delicacies sandwiches at an event" className="aspect-[5/4] w-full object-cover lg:aspect-[4/5]" style={{ objectPosition: "50% 45%" }} fetchPriority="high" />
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-ink/85 via-ink/30 to-transparent p-5 pt-20 text-cream">
