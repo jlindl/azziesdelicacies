@@ -8,7 +8,7 @@ import Basket from "./Basket";
 import TrayBuilder from "./TrayBuilder";
 import MobileMenu from "./MobileMenu";
 import Reviews from "./Reviews";
-import { EVENTS_CATERED, MENU, REACTIONS, SOCIALS, WA_DISPLAY, money, waLink } from "@/lib/data";
+import { EVENTS_CATERED, MENU, REACTIONS, SOCIALS, WA_DISPLAY, money, reelUrl, waLink } from "@/lib/data";
 import { Arrow, Bag, Facebook, Insta, Play, Plus, Sparkle, TikTok, WhatsApp } from "./icons";
 
 const useIso = typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -433,7 +433,7 @@ function Verdict() {
         <div className="no-scrollbar overflow-x-auto lg:overflow-visible">
           <div className="verdict-track flex w-max gap-5 px-5 sm:px-8 lg:pl-[max(2rem,calc((100vw-1400px)/2+2rem))]">
             {REACTIONS.map((r, i) => (
-              <a key={i} href={SOCIALS.instagram} target="_blank" rel="noopener" aria-label={`Watch the reel on Instagram: ${r.quote}`} className={`card-lift group relative w-[72vw] max-w-[330px] shrink-0 overflow-hidden rounded-[2rem] bg-ink sm:w-[330px] ${i % 2 ? "lg:translate-y-10" : ""}`}>
+              <a key={i} href={r.reel ? reelUrl(r.reel) : SOCIALS.instagram} target="_blank" rel="noopener" aria-label={`Watch the reel on Instagram: ${r.quote}`} className={`card-lift group relative w-[72vw] max-w-[330px] shrink-0 overflow-hidden rounded-[2rem] bg-ink sm:w-[330px] ${i % 2 ? "lg:translate-y-10" : ""}`}>
                 <img src={r.img} alt={`Customer reaction: ${r.quote}`} loading="lazy" className="aspect-[9/16] w-full object-cover transition-transform duration-[1.2s] group-hover:scale-105" />
                 <span className="absolute left-4 top-4 rounded-full bg-ink/80 px-3 py-1 text-xs font-bold tracking-[.06em] text-cream backdrop-blur">{r.by}</span>
                 <span className="pointer-events-none absolute inset-0 grid place-items-center">

@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import { GALLERY, SOCIALS, WA_DISPLAY, waLink } from "@/lib/data";
+import { GALLERY, SOCIALS, WA_DISPLAY, reelUrl, waLink } from "@/lib/data";
 import { Arrow, Close, Insta, Play, Sparkle, TikTok, WhatsApp } from "./icons";
 import Reviews from "./Reviews";
 import MobileMenu from "./MobileMenu";
@@ -91,7 +91,7 @@ export default function Gallery() {
             return (
             <Tile
               key={g.src}
-              {...(g.reel ? { href: SOCIALS.instagram, target: "_blank", rel: "noopener" } : { onClick: () => setOpen(i) })}
+              {...(g.reel ? { href: reelUrl(g.reel), target: "_blank", rel: "noopener" } : { onClick: () => setOpen(i) })}
               className="drop-in group relative mb-3 block w-full overflow-hidden rounded-[1.4rem] bg-ink text-left sm:mb-4"
               style={{ animationDelay: `${Math.min(i, 12) * 40}ms` }}
               aria-label={g.reel ? `Watch the reel on Instagram: ${g.alt}` : `Open photo: ${g.alt}`}
@@ -157,7 +157,7 @@ export default function Gallery() {
               {cur.caption ? <span className="script block text-2xl text-orange">“{cur.caption}”</span> : <span className="block text-cream/80">{cur.alt}</span>}
               <span className="mt-1 block text-xs font-bold uppercase tracking-[.14em] text-cream/40">{(open ?? 0) + 1} / {items.length}</span>
               <span className="mt-4 flex flex-wrap items-center justify-center gap-2">
-                <a href={SOCIALS.instagram} target="_blank" rel="noopener" className="btn btn-orange px-5 py-2.5">
+                <a href={cur.reel ? reelUrl(cur.reel) : SOCIALS.instagram} target="_blank" rel="noopener" className="btn btn-orange px-5 py-2.5">
                   {cur.reel ? <><Play className="h-4 w-4" /> Watch the reel</> : <><Insta className="h-4 w-4" /> Watch on Instagram</>}
                 </a>
                 <a href={SOCIALS.tiktok} target="_blank" rel="noopener" className="btn bg-cream px-5 py-2.5 text-ink"><TikTok className="h-4 w-4" /> TikTok</a>
