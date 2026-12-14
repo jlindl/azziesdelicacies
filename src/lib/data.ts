@@ -128,7 +128,7 @@ export const GALLERY: GalleryItem[] = [
   { src: "/img/kitchen-prep.webp", alt: "Azzie prepping in his kitchen", cat: "Kitchen" },
   { src: "/img/react-hoodie.webp", alt: "Customer eating a wrap outside", cat: "Events", caption: "Get yourself an Azzies", reel: true },
   { src: "/img/kitchen.webp", alt: "Azzie frying dough in a kitchen", cat: "Kitchen" },
-  { src: "/img/sofa-taste.webp", alt: "Two customers trying Azzie's food", cat: "Events" },
+  { src: "/img/sofa-taste.webp", alt: "Two customers trying Azzie's food", cat: "Events", reel: true },
   { src: "/img/stove.webp", alt: "Gas hob in Azzie's kitchen", cat: "Kitchen", caption: "Behind the scenes" },
   { src: "/img/react-yam.webp", alt: "Customer about to take a bite", cat: "Events", caption: "Do I yam it in front of millions?", reel: true },
 ];

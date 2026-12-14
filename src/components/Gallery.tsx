@@ -156,7 +156,12 @@ export default function Gallery() {
             <figcaption className="mt-4 text-center text-cream">
               {cur.caption ? <span className="script block text-2xl text-orange">“{cur.caption}”</span> : <span className="block text-cream/80">{cur.alt}</span>}
               <span className="mt-1 block text-xs font-bold uppercase tracking-[.14em] text-cream/40">{(open ?? 0) + 1} / {items.length}</span>
-              {cur.reel && <a href={SOCIALS.instagram} target="_blank" rel="noopener" className="btn btn-orange mt-4 px-5 py-2.5"><Play className="h-4 w-4" /> Watch the reel</a>}
+              <span className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                <a href={SOCIALS.instagram} target="_blank" rel="noopener" className="btn btn-orange px-5 py-2.5">
+                  {cur.reel ? <><Play className="h-4 w-4" /> Watch the reel</> : <><Insta className="h-4 w-4" /> Watch on Instagram</>}
+                </a>
+                <a href={SOCIALS.tiktok} target="_blank" rel="noopener" className="btn bg-cream px-5 py-2.5 text-ink"><TikTok className="h-4 w-4" /> TikTok</a>
+              </span>
             </figcaption>
           </figure>
         </div>
