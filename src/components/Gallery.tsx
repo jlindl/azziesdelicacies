@@ -140,9 +140,9 @@ export default function Gallery() {
       </footer>
 
       {/* Mobile bar */}
-      <div className="fixed inset-x-3 bottom-3 z-40 flex gap-2 rounded-full bg-ink/95 p-2 shadow-2xl backdrop-blur-md lg:hidden">
-        <a href={waLink(HELLO)} target="_blank" rel="noopener" aria-label="WhatsApp Azzie" className="btn btn-wa h-14 w-14 shrink-0 justify-center p-0 !shadow-none"><WhatsApp className="h-7 w-7" /></a>
-        <a href="/#menu" className="btn btn-orange flex-1 justify-center text-lg !shadow-none">Order now <Arrow className="h-5 w-5" /></a>
+      <div className="fixed inset-x-3 bottom-3 z-40 flex items-center gap-2 rounded-full bg-ink/95 p-2 shadow-2xl backdrop-blur-md lg:hidden">
+        <a href={waLink(HELLO)} target="_blank" rel="noopener" aria-label="WhatsApp Azzie" className="btn btn-wa grid h-16 w-16 shrink-0 place-items-center p-0 !shadow-none" style={{ display: "flex", justifyContent: "center", alignItems: "center" }}><WhatsApp className="h-8 w-8" /></a>
+        <a href="/#menu" className="btn btn-orange h-16 flex-1 justify-center text-2xl !shadow-none">Order now <Arrow className="h-5 w-5" /></a>
       </div>
 
       {/* Lightbox */}

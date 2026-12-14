@@ -37,8 +37,8 @@ export const MENU: MenuItem[] = [
     tag: "Crowd favourite",
     desc: "Shatteringly crisp fried chicken, still dripping juicy, hugged by a hot toasted bun. The one you'll order twice.",
     price: 7.45,
-    img: "/img/chicken-burger.webp",
-    imgPos: "50% 30%",
+    img: "/img/crispy-panini.webp",
+    imgPos: "50% 60%",
   },
   {
     id: "bagel",
@@ -74,7 +74,7 @@ export type CateringItem = { id: string; name: string; unit: string; img?: strin
 // Catering builder: sandwiches from the menu plus dishes from his socials. No prices: quote on WhatsApp.
 export const CATERING: CateringItem[] = [
   { id: "degula", name: "Da Regular Degula", unit: "sandwiches", img: "/img/panini.webp" },
-  { id: "fried", name: "Fried & Tried", unit: "burgers", img: "/img/chicken-burger.webp" },
+  { id: "fried", name: "Fried & Tried", unit: "sandwiches", img: "/img/crispy-panini.webp" },
   { id: "bagel", name: "Chicken Bagels", unit: "bagels", img: "/img/bagel.webp" },
   { id: "tafini", name: "Tafini Panini", unit: "sandwiches", img: "/img/jerk-panini.webp" },
   { id: "shawarma", name: "Chicken Shawarma", unit: "wraps", img: "/img/shawarma.webp" },

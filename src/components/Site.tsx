@@ -566,16 +566,16 @@ function MobileBar() {
   const { count, total, setOpen } = useBasket();
   return (
     <div className="fixed inset-x-3 z-40 flex items-center gap-2 rounded-full bg-ink/95 p-2 shadow-2xl backdrop-blur-md lg:hidden" style={{ bottom: "calc(.75rem + env(safe-area-inset-bottom))" }}>
-      <a href={waLink(HELLO)} target="_blank" rel="noopener" aria-label="WhatsApp Azzie" className="btn btn-wa h-14 w-14 shrink-0 p-0 !shadow-none" style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 0 }}>
-        <WhatsApp className="block h-7 w-7" />
+      <a href={waLink(HELLO)} target="_blank" rel="noopener" aria-label="WhatsApp Azzie" className="btn btn-wa h-16 w-16 shrink-0 p-0 !shadow-none" style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 0 }}>
+        <WhatsApp className="block h-8 w-8" />
       </a>
       {count > 0 ? (
-        <button onClick={() => setOpen(true)} className="btn btn-orange flex-1 justify-between px-5 text-lg !shadow-none">
+        <button onClick={() => setOpen(true)} className="btn btn-orange h-16 flex-1 justify-between px-6 text-xl !shadow-none">
           <span className="flex items-center gap-2"><Bag className="h-5 w-5" /> {count} in basket</span>
           <span>{money(total)}</span>
         </button>
       ) : (
-        <button onClick={() => scrollToId("menu")} className="btn btn-orange flex-1 justify-center text-lg !shadow-none">
+        <button onClick={() => scrollToId("menu")} className="btn btn-orange h-16 flex-1 justify-center text-2xl !shadow-none">
           Order now <Arrow className="h-5 w-5" />
         </button>
       )}
