@@ -6,6 +6,7 @@ import Lenis from "lenis";
 import { BasketProvider, useBasket } from "./store";
 import Basket from "./Basket";
 import TrayBuilder from "./TrayBuilder";
+import MobileMenu from "./MobileMenu";
 import Reviews from "./Reviews";
 import { EVENTS_CATERED, MENU, REACTIONS, SOCIALS, WA_DISPLAY, money, waLink } from "@/lib/data";
 import { Arrow, Bag, Facebook, Insta, Play, Plus, Sparkle, TikTok, WhatsApp } from "./icons";
@@ -187,6 +188,19 @@ function Nav() {
             <Bag className="h-5 w-5" /> <span className="hidden sm:inline">Order</span>
             {count > 0 && <span key={pop} className="drop-in display absolute -right-1 -top-1 grid h-6 min-w-6 place-items-center rounded-full bg-sauce px-1 text-sm text-white">{count}</span>}
           </button>
+          <MobileMenu
+            hello={HELLO}
+            tone={scrolled ? "dark" : "light"}
+            onGo={scrollToId}
+            links={[
+              { label: "Menu", id: "menu" },
+              { label: "Our story", id: "story" },
+              { label: "Reviews", id: "reviews" },
+              { label: "Catering", id: "catering" },
+              { label: "Delivery & FAQs", id: "questions" },
+              { label: "Gallery", href: "/gallery" },
+            ]}
+          />
         </div>
       </nav>
     </header>

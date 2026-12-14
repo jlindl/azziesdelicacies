@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { GALLERY, SOCIALS, WA_DISPLAY, waLink } from "@/lib/data";
 import { Arrow, Close, Insta, Play, Sparkle, TikTok, WhatsApp } from "./icons";
 import Reviews from "./Reviews";
+import MobileMenu from "./MobileMenu";
 
 const CATS = ["All", "Food", "Kitchen", "Events"] as const;
 const HELLO = "Hi Azzie, I've just been looking at your food gallery and wanted to ask about an order.";
@@ -38,6 +39,18 @@ export default function Gallery() {
             <a href="/" className="display hidden px-3 text-[17px] font-semibold text-cream hover:text-orange sm:block">Home</a>
             <a href={waLink(HELLO)} target="_blank" rel="noopener" aria-label="WhatsApp Azzie" className="btn btn-wa px-4 py-2.5"><WhatsApp className="h-5 w-5" /> <span className="hidden lg:inline">WhatsApp</span></a>
             <a href="/#menu" className="btn btn-orange px-4 py-2.5">Order <Arrow className="h-4 w-4" /></a>
+            <MobileMenu
+              hello={HELLO}
+              onGo={(id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })}
+              links={[
+                { label: "Home", href: "/" },
+                { label: "Menu", href: "/#menu" },
+                { label: "Our story", href: "/#story" },
+                { label: "Reviews", id: "reviews" },
+                { label: "Catering", href: "/#catering" },
+                { label: "Delivery & FAQs", href: "/#questions" },
+              ]}
+            />
           </div>
         </nav>
       </header>
