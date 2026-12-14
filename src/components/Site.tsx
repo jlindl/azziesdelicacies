@@ -231,8 +231,8 @@ function Hero() {
             {line("made in MK.", "text-white [text-shadow:0_6px_0_rgba(20,14,10,.9)]")}
           </h1>
           <div className="hero-fade relative mt-6 overflow-hidden rounded-[1.6rem] border-4 border-ink shadow-[0_20px_40px_-20px_rgba(20,14,10,.7)] lg:hidden">
-            <img src="/img/panini.webp" alt="Chicken panini with slaw, pressed with grill marks" className="aspect-[16/9] w-full object-cover" fetchPriority="high" />
-            <span className="display absolute bottom-3 right-3 rounded-full bg-orange px-3 py-1 text-lg text-ink">Da Regular Degula {money(6.45)}</span>
+            <img src="/img/azzie-hero.webp" alt="Azzie holding up two wrapped Azzie's Delicacies sandwiches at an event" className="aspect-square w-full object-cover" style={{ objectPosition: "50% 52%" }} fetchPriority="high" />
+            <span className="display absolute bottom-3 right-3 rounded-full bg-orange px-3 py-1 text-lg text-ink">Meet Azzie</span>
           </div>
           <p className="hero-fade mt-6 max-w-xl text-[clamp(1.05rem,1.4vw,1.25rem)] font-medium leading-relaxed text-ink/80">
             Homemade with love by Azzie in Milton Keynes. Grab a couple for lunch, or let him cater your whole event.
@@ -258,13 +258,12 @@ function Hero() {
         <div className="hero-card relative mx-auto hidden w-full max-w-[520px] lg:block [perspective:1200px] lg:max-w-none">
           <div className="hero-card-inner relative rotate-[5deg] rounded-[2.2rem] bg-ink p-3 shadow-[0_50px_90px_-30px_rgba(20,14,10,.75)] [transform-style:preserve-3d]">
             <div className="relative overflow-hidden rounded-[1.7rem]">
-              <img src="/img/panini.webp" alt="Chicken panini with slaw, pressed with grill marks" className="aspect-[5/4] w-full object-cover lg:aspect-[4/5]" fetchPriority="high" />
+              <img src="/img/azzie-hero.webp" alt="Azzie holding up two wrapped Azzie's Delicacies sandwiches at an event" className="aspect-[5/4] w-full object-cover lg:aspect-[4/5]" style={{ objectPosition: "50% 45%" }} fetchPriority="high" />
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-ink/85 via-ink/30 to-transparent p-5 pt-20 text-cream">
                 <div>
-                  <p className="script text-xl text-orange">Da Regular Degula</p>
-                  <p className="display text-2xl">Crispy panini</p>
+                  <p className="script text-xl text-orange">Meet Azzie</p>
+                  <p className="display text-2xl">Homemade with love</p>
                 </div>
-                <span className="display rounded-full bg-orange px-4 py-1.5 text-xl text-ink">{money(6.45)}</span>
               </div>
             </div>
             <div className="absolute -left-6 -top-6 grid h-28 w-28 place-items-center rounded-full bg-white text-ink shadow-xl sm:h-32 sm:w-32" style={{ transform: "translateZ(60px) rotate(-12deg)" }}>
