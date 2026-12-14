@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Sandwich, Sparkle, WhatsApp } from "./icons";
-import { waLink } from "@/lib/data";
+import { Sandwich, Sparkle } from "./icons";
 
 type PublicReview = { id: string; name: string; rating: number; text: string; createdAt: string };
 
@@ -38,8 +37,6 @@ export default function Reviews({ tone = "cream" }: { tone?: "cream" | "paper" }
     if (!rating) return setError("Pick how many sandwiches you'd give it.");
     if (!name.trim()) return setError("Add your name.");
     if (text.trim().length < 3) return setError("Write a few words about the food.");
-    // Open WhatsApp straight away (inside the tap, so phones don't block it) with the review typed out for Azzie
-    if (!trap) window.open(waMessage, "_blank", "noopener");
     setState("sending");
     try {
       const r = await fetch("/api/reviews", {
@@ -56,9 +53,6 @@ export default function Reviews({ tone = "cream" }: { tone?: "cream" | "paper" }
     }
   };
 
-  const waMessage = waLink(
-    `Hi Azzie, I've just left you a review on your website:\n\n${"\u{1F96A}".repeat(rating)} (${rating}/5)\n"${text.trim()}"\n\n${name.trim()}`
-  );
   const avg = reviews?.length ? reviews.reduce((a, r) => a + r.rating, 0) / reviews.length : 0;
   const shown = hover || rating;
 
@@ -97,10 +91,7 @@ export default function Reviews({ tone = "cream" }: { tone?: "cream" | "paper" }
               <div className="py-10 text-center">
                 <Sparkle className="twinkle mx-auto h-10 w-10 text-orange" />
                 <p className="display mt-4 text-4xl">Cheers for that.</p>
-                <p className="mx-auto mt-3 max-w-xs text-cream/70">Azzie will give it a read and it&apos;ll show up here soon.</p>
-                <a href={waMessage} target="_blank" rel="noopener" className="btn btn-wa mt-6 justify-center px-6 py-3">
-                  <WhatsApp className="h-5 w-5" /> Send it to Azzie on WhatsApp
-                </a>
+                <p className="mx-auto mt-3 max-w-xs text-cream/70">Your review is in. Azzie gives each one a quick check, then it shows up here on the site.</p>
               </div>
             ) : (
               <form onSubmit={submit} className="space-y-6">
@@ -137,7 +128,7 @@ export default function Reviews({ tone = "cream" }: { tone?: "cream" | "paper" }
                 </label>
                 <input tabIndex={-1} autoComplete="off" aria-hidden value={trap} onChange={(e) => setTrap(e.target.value)} name="website" className="hidden" />
                 {error && <p className="text-sm font-bold text-orange">{error}</p>}
-                <p className="text-sm text-cream/50">Posting opens WhatsApp with your review ready to send to Azzie.</p>
+                <p className="text-sm text-cream/50">Your review goes up on this page once Azzie has given it a quick check.</p>
                 <button type="submit" disabled={state === "sending"} className="btn btn-orange w-full justify-center py-4 text-lg disabled:opacity-60">
                   {state === "sending" ? "Sending..." : "Post my review"}
                 </button>

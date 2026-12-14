@@ -78,7 +78,6 @@ export const CATERING: CateringItem[] = [
   { id: "shawarma", name: "Chicken Shawarma", unit: "wraps", img: "/img/shawarma.webp" },
   { id: "jerk", name: "Jerk BBQ wings", unit: "trays", img: "/img/jerk-wings.webp" },
   { id: "wings", name: "Fried chicken wings", unit: "trays", img: "/img/wings-tray.webp" },
-  { id: "glazed", name: "Glazed chicken", unit: "trays", img: "/img/glazed-wings.webp" },
 ];
 
 export const EVENT_TYPES = ["Birthday", "Church event", "School event", "Work do", "Party", "Something else"];

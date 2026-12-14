@@ -52,6 +52,11 @@ export default function Gallery() {
             The <span className="text-white [text-shadow:0_6px_0_rgba(20,14,10,.9)]">food</span> gallery.
           </h1>
           <p className="mt-5 max-w-xl text-lg font-medium text-ink/80">Sandwiches, wings, wraps and the people eating them. Every photo here is from Azzie&apos;s own Instagram.</p>
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            <span className="font-bold text-ink/80">Want the videos?</span>
+            <a href={SOCIALS.instagram} target="_blank" rel="noopener" className="btn bg-ink px-4 py-2 text-cream"><Insta className="h-5 w-5" /> Watch the reels</a>
+            <a href={SOCIALS.tiktok} target="_blank" rel="noopener" className="btn bg-ink px-4 py-2 text-cream"><TikTok className="h-5 w-5" /> TikTok</a>
+          </div>
           <div className="mt-8 flex flex-wrap gap-2">
             {CATS.map((c) => {
               const n = c === "All" ? GALLERY.length : GALLERY.filter((g) => g.cat === c).length;

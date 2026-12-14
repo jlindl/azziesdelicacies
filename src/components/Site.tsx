@@ -547,9 +547,9 @@ function Footer() {
 function MobileBar() {
   const { count, total, setOpen } = useBasket();
   return (
-    <div className="fixed inset-x-3 bottom-3 z-40 flex gap-2 rounded-full bg-ink/95 p-2 shadow-2xl backdrop-blur-md lg:hidden" style={{ paddingBottom: "max(.5rem, env(safe-area-inset-bottom))" }}>
-      <a href={waLink(HELLO)} target="_blank" rel="noopener" aria-label="WhatsApp Azzie" className="btn btn-wa h-14 w-14 shrink-0 justify-center p-0 !shadow-none">
-        <WhatsApp className="h-7 w-7" />
+    <div className="fixed inset-x-3 z-40 flex items-center gap-2 rounded-full bg-ink/95 p-2 shadow-2xl backdrop-blur-md lg:hidden" style={{ bottom: "calc(.75rem + env(safe-area-inset-bottom))" }}>
+      <a href={waLink(HELLO)} target="_blank" rel="noopener" aria-label="WhatsApp Azzie" className="btn btn-wa h-14 w-14 shrink-0 p-0 !shadow-none" style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 0 }}>
+        <WhatsApp className="block h-7 w-7" />
       </a>
       {count > 0 ? (
         <button onClick={() => setOpen(true)} className="btn btn-orange flex-1 justify-between px-5 text-lg !shadow-none">
